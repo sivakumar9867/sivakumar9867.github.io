@@ -88,8 +88,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
  const heading=document.getElementById('title'),download=document.getElementById('download'),content=document.getElementById('content'),backButton=document.getElementById('back'),state=document.getElementById('viewer-state'),pdf=document.getElementById('pdf'),imageViewer=document.getElementById('image-viewer'),image=document.getElementById('image'),imageDownload=document.getElementById('image-download');
  heading.textContent=title;document.title=title+' | Siva Kumar · Portfolio 2026';
  
- const sectionMap={aws:'aws',certificates:'certificates','foundation-future':'additional-certifications',experience:'experience',projects:'projects',home:'home'};
- backButton.href='./index.html#'+(sectionMap[back]||'home');
+ const sectionMap={aws:'./index.html#aws',certificates:'./index.html#certificates','foundation-future':'./index.html#additional-certifications',experience:'./index.html#experience',projects:'./index.html#projects',home:'./index.html#home','aws-devops':'./project.html?project=aws-devops'};
+ backButton.href=sectionMap[back]||'./index.html#home';
  // Same-tab links make browser Back work naturally. The visible Back button uses history when possible.
  backButton.addEventListener('click',function(e){
    if(history.length>1 && document.referrer){
