@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
+<title id="title">AWS and DevOps internship practical work and learning topics</title>
+<desc id="desc">Historical practical workflow: configure Amazon Linux EC2 access, transfer files, install Apache, verify a custom web page in a browser. Git and GitHub, CI/CD, and Docker are shown separately as learning topics, not an automated pipeline.</desc>
+<defs>
+ <style>
+ .eyebrow{font:600 18px 'DM Mono',monospace;letter-spacing:3px;fill:#a94f37}.title{font:700 35px 'DM Sans',Arial,sans-serif;fill:#252e28}.small{font:500 18px 'DM Sans',Arial,sans-serif;fill:#6d786f}.label{font:700 20px 'DM Sans',Arial,sans-serif;fill:#34483d}.micro{font:500 16px 'DM Mono',monospace;fill:#6d786f}.panel{fill:#fbf9f2;stroke:#aeb5a6;stroke-width:2}.practical{fill:#e5e8dd;stroke:#647963;stroke-width:2}.learning{fill:#f5e7df;stroke:#a94f37;stroke-width:2}.arrow{stroke:#647963;stroke-width:4;fill:none;stroke-linecap:round}.copper{stroke:#a94f37;stroke-width:3;fill:none;stroke-linecap:round}
+ </style>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#647963"/></marker>
+</defs>
+<rect width="1600" height="820" fill="#f3f0e7"/>
+<rect x="24" y="24" width="1552" height="772" fill="none" stroke="#cbc9bd" stroke-width="2"/>
+<text x="72" y="84" class="eyebrow">AWS &amp; DEVOPS / FIELD NOTE 02</text>
+<text x="72" y="137" class="title">A manually configured EC2 web-server practical</text>
+<text x="72" y="174" class="small">Documented internship work · historical workflow, not a current deployment</text>
+<rect x="72" y="218" width="1456" height="324" rx="4" class="panel"/>
+<text x="108" y="263" class="eyebrow">PRACTICAL IMPLEMENTATION</text>
+<rect x="112" y="312" width="292" height="156" rx="4" class="practical"/>
+<text x="258" y="355" text-anchor="middle" class="label">Amazon Linux 2023</text>
+<text x="258" y="389" text-anchor="middle" class="small">EC2 instance</text>
+<text x="258" y="432" text-anchor="middle" class="micro">SSH · security groups</text>
+<path d="M414 390H484" class="arrow" marker-end="url(#arrow)"/>
+<rect x="500" y="312" width="292" height="156" rx="4" class="practical"/>
+<text x="646" y="355" text-anchor="middle" class="label">Connect &amp; transfer</text>
+<text x="646" y="389" text-anchor="middle" class="small">WinSCP / SFTP</text>
+<text x="646" y="432" text-anchor="middle" class="micro">Elastic IP · file copy</text>
+<path d="M802 390H872" class="arrow" marker-end="url(#arrow)"/>
+<rect x="888" y="312" width="292" height="156" rx="4" class="practical"/>
+<text x="1034" y="355" text-anchor="middle" class="label">Install &amp; configure</text>
+<text x="1034" y="389" text-anchor="middle" class="small">Apache · custom page</text>
+<text x="1034" y="432" text-anchor="middle" class="micro">EC2 User Data also recorded</text>
+<path d="M1190 390H1260" class="arrow" marker-end="url(#arrow)"/>
+<rect x="1276" y="312" width="212" height="156" rx="4" class="practical"/>
+<text x="1382" y="355" text-anchor="middle" class="label">Verify</text>
+<text x="1382" y="389" text-anchor="middle" class="small">Browser check</text>
+<text x="1382" y="432" text-anchor="middle" class="micro">HTTP page response</text>
+<rect x="72" y="580" width="1456" height="150" rx="4" class="learning"/>
+<text x="108" y="625" class="eyebrow">LEARNING TOPICS IN NOTES · NOT IMPLEMENTED PIPELINE STAGES</text>
+<text x="148" y="687" class="label">Git / GitHub</text>
+<text x="586" y="687" class="label">CI/CD concepts</text>
+<text x="1032" y="687" class="label">Docker concepts</text>
+<path d="M270 680H470" class="copper"/>
+<path d="M733 680H918" class="copper"/>
+<text x="72" y="770" class="micro">NO GITHUB → AWS AUTOMATION DEPICTED · NO CODEPIPELINE / CODEBUILD / CODEDEPLOY EVIDENCE</text>
+</svg>

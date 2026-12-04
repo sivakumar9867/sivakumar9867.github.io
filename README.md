@@ -6,29 +6,29 @@ Personal portfolio for **Derangula Siva Kumar**, a Computer Science & Engineerin
 
 ## Introduction
 
-The homepage introduces Siva Kumar as a developer focused on building scalable applications and automating workflows to turn ideas into execution. The visual direction is an **engineering fieldbook**: warm paper surfaces, graphite typography, restrained oxide-copper accents, numbered notes and evidence-led project storytelling. The hero includes a seven-slide, manually navigable field-note carousel covering the five selected software projects, the ongoing LeetCode / DSA practice feature and the featured AWS VPC Peering build. Its slide counter is fixed in a consistent footer position.
+The homepage introduces Siva Kumar as a developer focused on building scalable applications and automating workflows to turn ideas into execution. The visual direction is an **engineering fieldbook**: warm paper surfaces, graphite typography, restrained oxide-copper accents, numbered notes and evidence-led project storytelling. The hero includes a seven-slide, manually navigable field-note carousel covering the five selected projects, the ongoing LeetCode / DSA practice feature and AWS practical work. Its slide counter is fixed in a consistent footer position.
 
 ## Portfolio sections
 
-- About, education, professional interests and an Experience timeline covering four internship experiences
+- About, education, professional interests and an Experience timeline covering five internship experiences
 - Five selected projects, each with its own internal project-detail page, repository link and README link
 - LeetCode / DSA practice feature linking to a C++ repository with problem-wise solutions, topic-wise practice and a progress dashboard
 - Skills across programming, development, tools, AI/ML and AWS cloud technologies
-- AWS Labs: a featured VPC Peering detail page and 17 individual AWS task detail pages, with previews, technical steps, learning outcomes and evidence PDFs
-- Certificates, including internship credentials, the SAP Generative AI Developer certification and the NPTEL Elite Introduction to Internet of Things certificate
+- AWS Labs: two vertically stacked featured field notes (VPC Peering and AWS & DevOps practical work), 17 individual AWS task detail pages, previews, technical steps, learning outcomes and evidence PDFs
+- Certificates, including internship credentials, the SAP Generative AI Developer certification, the NPTEL Elite Introduction to Internet of Things certificate and a clearly marked DevOps certificate placeholder
 - Additional certificates with previews and source documents
 - Academic Honors & Scholarships, including the Yuva Unstoppable Merit Scholarship
-- Contact links, downloadable resume and a document viewer for PDFs and certificate images
+- Contact links, resume and cover-letter document-viewer links, and a document viewer for PDFs and certificate images
 
 ## Selected projects
 
-1. [SAP Generative AI-Based Customer Feedback Analysis and Issue Prioritization System](https://github.com/sivakumar9867/sap-generative-ai-feedback-analyzer) — SAP AI Launchpad Prompt Editor workflow for sentiment analysis, issue classification, order/product reference extraction, structured JSON, multi-issue prioritization and actionable resolution points. Its internal case-study page includes six screenshots and a task-specific comparison of Gemini 2.5 Flash Lite, GPT-4.1 nano and GPT-5-Mini. The observed Gemini result is described as a project example, not a universal benchmark.
-2. [Employee Salary Prediction](https://github.com/sivakumar9867/Employee-Salary-Prediction) — Adult Census Income classification; project README reports KNN 82.69%, Logistic Regression 82.73%, and MLP 85.18% accuracy.
-3. [Mana Cinema — Telugu Movie Recommendation System](https://github.com/sivakumar9867/movie-recommendation-system) — content-based recommendations using TF-IDF and cosine similarity, served through Flask.
-4. [MARKS / LAB — Result Studio](https://github.com/sivakumar9867/marks-calculator) — Flask application with live total/average previews, validation, per-subject result indicators and a print-friendly report.
-5. [Personal Portfolio Website](https://github.com/sivakumar9867/sivakumar9867.github.io) — responsive portfolio built with HTML, CSS and JavaScript, deployed through GitHub Pages with a custom domain, project case studies, document viewer and AWS evidence.
+1. [SAP Generative AI-Based Customer Feedback Analysis and Issue Prioritization System](https://github.com/sivakumar9867/sap-generative-ai-feedback-analyzer) — documentation and evidence for a SAP AI Launchpad Prompt Editor workflow exploring sentiment, categories, references, multi-issue structures, prioritization and resolution-point suggestions. It is not an executable application, deployed support service, automated JSON validator or router. Six canonical screenshots are retained; the three-model qualitative comparison is limited to the captured delivery-confusion scenario. No winner or formal benchmark is claimed.
+2. [Employee Salary Prediction](https://github.com/sivakumar9867/Employee-Salary-Prediction) — educational Adult Census binary income classification (≤$50K vs >$50K), not exact salary prediction. Using all 48,842 records with a stratified 80/20 split (random_state=42), preprocessing is fit on training data only: median imputation and standardization for numerical features; `?` treated as missing, most-frequent imputation and one-hot encoding for categorical features. Updated results are KNN 83.88% accuracy / 64.33% >$50K F1 / 85.57% ROC-AUC; Logistic Regression 85.23% / 65.80% / 90.36%; MLP 85.83% / 67.62% / 91.04%. It must not be used for actual hiring, employment or compensation decisions. Older 82.69%, 82.73% and 85.18% figures describe only the historical baseline.
+3. [Mana Cinema — Telugu Movie Recommendation System](https://github.com/sivakumar9867/movie-recommendation-system) — Flask app for searching/browsing 500 curated Telugu films, a 12-film Pawan Kalyan Fan Shelf and movie-, genre- or combined content-based recommendations using TF-IDF and cosine similarity. Local posters have generated SVG fallbacks; there are no accounts, ratings or history.
+4. [Marks Lab Studio — Marks Calculator Web Application](https://github.com/sivakumar9867/marks-calculator) — APSSDC Flask app for Python, C and DSA with live totals/averages, browser/server validation, 35 marks minimum in each subject, PASS / NEEDS ATTENTION states, accessible announcements and focus, print-friendly output and no persistence. The current-main workflow has 23 passing tests across Python 3.10, 3.11 and 3.12.
+5. [AWS & DevOps Internship Portfolio](https://github.com/sivakumar9867/AWS-DevOps-Internship) — documented Amazon Linux 2023 / EC2 work, SSH and security-group access, WinSCP/SFTP, Elastic IP, Apache custom-page browser verification, VPC work and EC2 User Data. Git/GitHub, CI/CD and Docker are learning-note topics only; no automated pipeline is claimed.
 
-Each project case study opens at `project.html?project=<project-id>` in the **same browser tab**. It retains the Fieldbook navigation and offers Back to Projects and Back to Portfolio controls.
+Each project case study opens at `project.html?project=<project-id>` in the **same browser tab**. The SAP case study remains the default when no query is supplied, and the legacy `project.html?project=portfolio` route remains available. The new DevOps detail route is `project.html?project=aws-devops`. Pages retain the Fieldbook navigation and Back to Projects / Back to Portfolio controls.
 
 ## DSA practice
 
@@ -36,15 +36,15 @@ The [LeetCode Solutions repository](https://github.com/sivakumar9867/leetcode-so
 
 ## Experience and certificates
 
-The Experience timeline presents four internship experiences. The NPTEL **Introduction to Internet of Things** certificate is featured separately in the Certificates section. The 12-week course ran from July–October 2026 and was completed with an Elite certificate, a 62% consolidated score, 25/25 in online assignments, 36.75/75 in the proctored exam and 4 recommended credits. The original certificate is available at `assets/certificates/nptel-introduction-to-internet-of-things.pdf` through the website's document viewer.
+The Experience timeline presents five internship experiences, including **AWS Intern — EWB Edutech Private Limited** and a separate **AWS & DevOps Internship** entry for November–December 2026. Practical EC2/web-server and VPC/automation work is distinguished from CI/CD and Docker learning topics; no automated pipeline is represented. The NPTEL **Introduction to Internet of Things** certificate remains featured separately. The 12-week course ran from July–October 2026 and was completed with an Elite certificate, a 62% consolidated score, 25/25 in online assignments, 36.75/75 in the proctored exam and 4 recommended credits. A DevOps certificate preview is explicitly labeled as a demo placeholder and is not an actual credential.
 
 ## AWS hands-on work
 
-The AWS section features a dedicated VPC Peering page with the problem statement, internship context, architecture diagram, configuration notes, test outcomes and 17 individually explained evidence screenshots. The other 17 hands-on tasks are grouped into networking and security; compute, storage and hosting; and identity, data and monitoring. Each task opens its own detail route at `aws-project.html?task=<number>` in the same browser tab. VPC Peering uses `aws-project.html?type=vpc-peering`.
+The AWS section retains the original item 01 VPC Peering featured card and adds a matching, vertically stacked DevOps item 02. Supporting cards are numbered 03 Networking, 04 Infrastructure and 05 Cloud Services. The DevOps card documents actual EC2/Apache/User Data practicals separately from Git/GitHub, CI/CD and Docker learning topics, and does not depict an automated pipeline. The VPC Peering case study includes its observed-lab architecture, configuration notes, test outcomes and 17 individually explained evidence screenshots; the evidence is historical and does not imply resources remain deployed. The two recorded CIDRs (`28.0.0.0/16` and `28.200.0.0/16`) are outside RFC1918 private-use space; new networks should use suitable non-overlapping RFC1918 ranges after checking conflicts. VPC 1 had a public IPv4 during SSH tests and VPC 2 had none in supplied evidence. Later forward and reverse pings succeeded after an earlier ICMP failure whose cause is unknown; no pre-peering ping or SSH baseline was captured. Screenshot 04 is an additional capture of VPC 1's public route table, not a third route table. The target architecture PNG remains as an illustrative asset and is not used as the observed inventory diagram. The other 17 hands-on task records remain grouped into networking and security; compute, storage and hosting; and identity, data and monitoring. Each task opens `aws-project.html?task=<number>`; the VPC page is `aws-project.html?type=vpc-peering`, and the DevOps detail page is `project.html?project=aws-devops`.
 
 ## Document viewer
 
-Local resume, certificate and AWS evidence links open through `document.html`. It provides Back and Download actions, an embedded PDF viewer, and an image viewer with fit, zoom, 100%, download and print controls. All internal navigation stays in the current tab; GitHub, LinkedIn and Credly are genuine external destinations and also open in the current tab.
+The updated resume and cover letter are available at `assets/documents/Siva_Kumar_Resume.pdf` and `assets/documents/Siva_Kumar_Cover_Letter.pdf`; local resume, certificate and AWS evidence links open through `document.html`. The previous `assets/Siva_Kumar_Resume.pdf` remains preserved. The viewer provides Back and Download actions, an embedded PDF viewer, and an image viewer with fit, zoom, 100%, download and print controls. All internal navigation stays in the current tab; GitHub, LinkedIn and Credly are external destinations and also open in the current tab.
 
 ## Folder structure
 
@@ -54,12 +54,15 @@ Local resume, certificate and AWS evidence links open through `document.html`. I
 │   ├── aws-vpc-peering/    # VPC Peering evidence screenshots
 │   ├── aws-vpc-peering-architecture.svg
 │   ├── aws-vpc-peering-project-report.pdf
-│   ├── aws-vpc-peering-target-architecture.png
+│   ├── aws-vpc-peering-target-architecture.png  # Preserved illustrative asset; not observed inventory
 │   ├── aws-previews/       # AWS task preview images
 │   ├── aws-proofs/         # Individual AWS evidence PDFs
 │   ├── certificates/      # Certificate originals and selected previews
+│   ├── documents/          # Updated resume and cover letter PDFs
 │   ├── previews/           # Optimized WebP thumbnails and other certificate previews
-│   └── Siva_Kumar_Resume.pdf
+│   │   └── devops-certificate-placeholder.svg
+│   ├── aws-devops-workflow.svg
+│   └── Siva_Kumar_Resume.pdf  # Preserved original resume
 ├── CNAME
 ├── index.html
 ├── project.html
@@ -96,7 +99,7 @@ The original profile PNG and certificate PNG/PDF files are retained. The origina
 
 ## Accessibility and loading
 
-The six featured certificate previews load eagerly, while the 15 previews in Additional Certifications use native lazy loading with asynchronous decoding. This prioritizes the featured certificates and defers the lower gallery images until visitors approach that section. All 21 previews total approximately 2.12 MB; the original certificate PDFs and image files remain unchanged.
+The six original featured certificate previews load eagerly; the demo placeholder and the 15 previews in Additional Certifications use native lazy loading with asynchronous decoding. This prioritizes the existing certificates and defers the lower gallery images until visitors approach that section. The 21 original previews total approximately 2.12 MB; the new placeholder is a small SVG. Original certificate PDFs and image files remain unchanged.
 
 - Main pages include a keyboard-accessible “Skip to main content” link and a focusable main landmark.
 - The shared muted text colour was darkened to improve contrast against the site's paper and card backgrounds.
