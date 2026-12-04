@@ -454,7 +454,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .skip-link{position:fixed;top:8px;left:8px;z-index:300;transform:translateY(-160%);padding:10px 14px;background:var(--ink);color:#fffdf7;border:2px solid #fffdf7;font-weight:700;line-height:1.3;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .skip-link:focus{transform:translateY(0);outline:3px solid var(--accent);outline-offset:3px}
 #main-content,#detail{scroll-margin-top:100px}
-</style></head><body><a class="skip-link" href="#main-content">Skip to main content</a><div class="progress" id="progress"></div><header class="nav" id="nav"><div class="wrap navin">
+/* AWS DevOps evidence page layout */
+.aws-devops-project-summary{margin:0 0 18px}.aws-devops-project-summary h3{margin-top:12px}.aws-devops-history-note{font-size:.72rem!important;color:var(--muted)}.aws-devops-evidence-image{display:block}.aws-devops-evidence-image img{display:block;width:100%;height:190px;object-fit:contain;background:#eae8df;border:1px solid var(--rule);margin-bottom:11px}.aws-devops-evidence-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.aws-devops-evidence-grid .aws-detail-evidence{display:flex;flex-direction:column;min-width:0}.aws-devops-evidence-grid .aws-detail-evidence h3{overflow-wrap:anywhere}.aws-devops-evidence-grid .aws-detail-evidence p{overflow-wrap:anywhere}.aws-devops-evidence-grid .aws-detail-actions{margin-top:auto;padding-top:9px}@media(max-width:900px){.aws-devops-evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.aws-devops-evidence-grid{grid-template-columns:1fr}.aws-devops-evidence-image img{height:auto;max-height:340px}}</style></head><body><a class="skip-link" href="#main-content">Skip to main content</a><div class="progress" id="progress"></div><header class="nav" id="nav"><div class="wrap navin">
 <a aria-label="Siva Kumar — home" class="brand" href="./index.html#home"><img class="brand-photo" src="./assets/previews/siva-kumar-profile.webp" alt="Siva Kumar" width="36" height="36" loading="eager"/><span class="brand-name">Siva Kumar<small>Developer · AI · Automation</small></span></a>
 <nav aria-label="Primary navigation" class="navlinks" id="navlinks"><a href="./index.html#about">About</a><a href="./index.html#experience">Experience</a><a href="./index.html#projects">Projects</a><a href="./index.html#aws">AWS Labs</a><a href="./index.html#skills">Skills</a><a href="./index.html#certificates">Certificates</a><a href="./index.html#academic-honors">Honors</a><a href="./index.html#contact">Contact</a></nav>
 <a class="nav-cta" href="./document.html?file=assets%2Fdocuments%2FSiva_Kumar_Resume.pdf&amp;title=Siva%20Kumar%20Resume&amp;back=home">Resume ↓</a><button aria-controls="navlinks" aria-expanded="false" aria-label="Toggle navigation" class="menu-btn" id="menuBtn" type="button">Menu +</button>
@@ -465,7 +466,7 @@ const evidence = [["01-vpc-peering-active.png", "VPC Peering Active", "The suppl
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const content=document.getElementById('aws-detail-content');
 const params=new URLSearchParams(location.search);const taskNo=Number(params.get('task')||0);const type=params.get('type')||'';
-const header=(eyebrow,title,desc,back='index.html#aws')=>`<div class="aws-detail-head"><div><div class="mono">${esc(eyebrow)}</div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div><div class="aws-detail-nav"><a href="./${back}">← Back to AWS Labs</a><a href="./index.html#home">← Back to Portfolio</a></div></div>`;
+const header=(eyebrow,title,desc,back='index.html#aws',backLabel='Back to AWS Labs')=>`<div class="aws-detail-head"><div><div class="mono">${esc(eyebrow)}</div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div><div class="aws-detail-nav"><a href="./${back}">← ${esc(backLabel)}</a><a href="./index.html#home">← Back to Portfolio</a></div></div>`;
 if(type==='category'){
  const categories={
   networking:{title:'Networking & Security',eyebrow:'AWS LABS / 03 · NETWORKING',description:'VPCs, private subnets, Security Groups, Network ACLs and Route 53 private DNS.',filter:'Networking & Security'},
@@ -486,6 +487,62 @@ if(type==='category'){
   }).join('');
   content.innerHTML=header(cat.eyebrow,cat.title,cat.description)+`<div class="aws-category-summary"><span class="mono">${selected.length} HANDS-ON TASKS</span><p>Choose a task to view its implementation notes, supporting preview and evidence document.</p></div><div class="aws-task-grid">${cards}</div>`;
   document.title=cat.title+' | AWS Labs · Siva Kumar';
+ }
+} else if(type==='devops-project'){
+ const projectKey=params.get('project')||'';
+ const devopsProjects={
+  'ec2-practical':{
+   eyebrow:'AWS & DEVOPS INTERNSHIP / PROJECT 01',
+   title:'EC2 Web-Server and File-Transfer Practical',
+   description:'Day 2 practical · 4 November 2026 · Amazon Linux 2023, EC2, SSH, WinSCP/SFTP, Elastic IP and Apache HTTP Server.',
+   overview:'This practical documents connecting to a Linux EC2 instance, transferring files from Windows with WinSCP over SFTP, associating an Elastic IP, configuring SSH and HTTP access, installing Apache, publishing a custom webpage and cleaning up the lab resources.',
+   environment:'Amazon Linux 2023 · t2.micro · EC2 · Apache HTTP Server · SSH · WinSCP (SFTP)',
+   files:["02_AWS_Services/evidence/01_EC2_Instance_Details.png","02_AWS_Services/evidence/02_Elastic_IP_Association.png","02_AWS_Services/evidence/03_Security_Group_Rules.png","02_AWS_Services/evidence/04_SSH_Connection.png","02_AWS_Services/evidence/05_WinSCP_File_Transfer.png","02_AWS_Services/evidence/06_Linux_File_Verification.png","02_AWS_Services/evidence/07_Apache_Service_Status.png","02_AWS_Services/evidence/08_Custom_Webpage_Deployment.png","02_AWS_Services/evidence/09_EC2_Termination.png","02_AWS_Services/evidence/10_Elastic_IP_Release.png"]
+  },
+  'vpc-peering':{
+   eyebrow:'AWS & DEVOPS INTERNSHIP / PROJECT 02',
+   title:'Mini Project 1 — AWS VPC Peering',
+   description:'Project date · 18 November 2026 · AWS Asia Pacific (Mumbai), ap-south-1.',
+   overview:'This separate mini project documents private IPv4 connectivity between two VPCs. VPC A contains a public bastion and a private application instance; VPC B contains a second private application instance. The gallery records VPC and subnet setup, routing, security groups, bastion-based SSH, bidirectional connectivity tests, recovery and resource cleanup.',
+   environment:'ap-south-1 · VPC A 10.10.0.0/16 · VPC B 10.20.0.0/16 · One public bastion · Two private EC2 instances',
+   files:["Mini_Project_1/evidence/01-architecture.png","Mini_Project_1/evidence/01-vpc-a-cidr.png","Mini_Project_1/evidence/02-vpc-b-cidr.png","Mini_Project_1/evidence/03-public-subnet-a.png","Mini_Project_1/evidence/04-private-subnet-a.png","Mini_Project_1/evidence/05-private-subnet-b.png","Mini_Project_1/evidence/06-internet-gateway.png","Mini_Project_1/evidence/07-ewb-rt-a-public-routes.png","Mini_Project_1/evidence/07-ewb-rt-a-public-subnet-association.png","Mini_Project_1/evidence/08-ewb-rt-a-private-routes.png","Mini_Project_1/evidence/08-ewb-rt-a-private-subnet-association.png","Mini_Project_1/evidence/09-ewb-rt-b-private-routes.png","Mini_Project_1/evidence/09-ewb-rt-b-private-subnet-association.png","Mini_Project_1/evidence/10-ewb-a-b-peer-details.png","Mini_Project_1/evidence/10-ewb-a-b-peer-route tables.png","Mini_Project_1/evidence/11-ewb-sg-bastion-inbound-rules.png","Mini_Project_1/evidence/11-ewb-sg-bastion-outbound-rules.png","Mini_Project_1/evidence/12-ewb-sg-app-a-inbound-rules.png","Mini_Project_1/evidence/12-ewb-sg-app-a-outbound-rules.png","Mini_Project_1/evidence/13-ewb-sg-app-b-inbound-rules.png","Mini_Project_1/evidence/13-ewb-sg-app-b-outbound-rules.png","Mini_Project_1/evidence/14-ec2-public-private-ip-verification.png","Mini_Project_1/evidence/15-ewb-bastion-instance-details.png","Mini_Project_1/evidence/16-ewb-app-a-instance-details.png","Mini_Project_1/evidence/17-ewb-app-b-instance-details.png","Mini_Project_1/evidence/18-bastion-ssh-success.png","Mini_Project_1/evidence/19-app-a-ssh-success.png","Mini_Project_1/evidence/20-app-b-ssh-via-bastion.png","Mini_Project_1/evidence/21-app-a-to-app-b-ping-success.png","Mini_Project_1/evidence/22-app-b-to-app-a-ping-success.png","Mini_Project_1/evidence/23-controlled-connectivity-failure.png","Mini_Project_1/evidence/24-connectivity-recovery.png","Mini_Project_1/evidence/25-ec2-instances-termination-verification.png","Mini_Project_1/evidence/26-ewb-lab-key-pair-deletion.png","Mini_Project_1/evidence/27-vpc-peering-routes-removal-verification.png","Mini_Project_1/evidence/28-vpc-peering-connection-deletion.png","Mini_Project_1/evidence/29-security-groups-cleanup-verification.png","Mini_Project_1/evidence/30-subnets-cleanup-verification.png","Mini_Project_1/evidence/31-internet-gateway-cleanup-verification.png","Mini_Project_1/evidence/32-vpc-deletion-verification.png"]
+  }
+ };
+ const selected=devopsProjects[projectKey];
+ if(!selected){
+  content.innerHTML=header('AWS & DEVOPS INTERNSHIP','Project not found','Choose one of the two internship projects to open its screenshot evidence.','project.html?project=aws-devops','Back to AWS & DevOps Projects');
+ }else{
+  const repoBase='https://raw.githubusercontent.com/sivakumar9867/AWS-DevOps-Internship/main/';
+  const makeTitle=path=>{
+   const filename=path.split('/').pop();
+   const rawName=filename.substring(0,filename.lastIndexOf('.')).replace(/^\\d+[-_]?/,'');
+   const words=rawName.replaceAll('-',' ').replaceAll('_',' ').trim().split(' ').filter(Boolean);
+   const acronyms={aws:'AWS',ec2:'EC2',vpc:'VPC',cidr:'CIDR',ip:'IP',ssh:'SSH',sftp:'SFTP',winscp:'WinSCP',http:'HTTP',https:'HTTPS',ebs:'EBS',sg:'SG',rt:'RT',icmp:'ICMP',igw:'IGW',ewb:'EWB',a:'A',b:'B',app:'App'};
+   return words.map(w=>acronyms[w.toLowerCase()]||w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+  };
+  const imageUrl=path=>repoBase+path.split('/').map(encodeURIComponent).join('/');
+  const cards=selected.files.map(path=>{
+   const filename=path.split('/').pop();
+   const title=makeTitle(path);
+   const src=imageUrl(path);
+   const viewer='./document.html?file='+encodeURIComponent(src)+'&title='+encodeURIComponent(selected.title+' — '+title)+'&back=aws-devops';
+   return `<article class="aws-detail-evidence">
+    <a class="aws-devops-evidence-image" href="${viewer}" aria-label="Open full-size image: ${esc(title)}"><img decoding="async" loading="lazy" src="${src}" alt="${esc(title)}"></a>
+    <h3>${esc(title)}</h3>
+    <p>${esc(filename)}</p>
+    <div class="aws-detail-actions"><a href="${viewer}">Open full-size image ↗</a></div>
+   </article>`;
+  }).join('');
+  content.innerHTML=header(selected.eyebrow,selected.title,selected.description,'project.html?project=aws-devops','Back to AWS & DevOps Projects')+
+   `<section class="aws-detail-panel aws-devops-project-summary">
+    <div class="mono">PROJECT OVERVIEW</div><p>${esc(selected.overview)}</p>
+    <h3>Environment / technologies</h3><p>${esc(selected.environment)}</p>
+    <p class="aws-devops-history-note">The screenshots are historical internship evidence. They do not indicate that the AWS resources remain deployed.</p>
+    <div class="aws-detail-actions"><a href="https://github.com/sivakumar9867/AWS-DevOps-Internship">View source repository ↗</a><a href="https://github.com/sivakumar9867/AWS-DevOps-Internship#readme">Read project README ↗</a></div>
+   </section>
+   <div class="aws-category-summary"><span class="mono">${selected.files.length} SCREENSHOTS</span><p>Select any image to open it in the full-size document viewer.</p></div>
+   <div class="aws-detail-evidence-grid aws-devops-evidence-grid">${cards}</div>`;
+  document.title=selected.title+' | AWS & DevOps Internship · Siva Kumar';
  }
 } else if(type==='vpc-peering'){
  const ev=evidence.map(([file,title,desc])=>`<article class="aws-detail-evidence"><h3>${esc(title)}</h3><p>${esc(desc)}</p><img decoding="async" loading="lazy" src="./assets/aws-vpc-peering/${file}" alt="${esc(title)}"><a class="aws-evidence-full" href="./document.html?file=${encodeURIComponent('assets/aws-vpc-peering/'+file)}&amp;title=${encodeURIComponent(title)}&amp;back=aws">Open full-size image ↗</a></article>`).join('');
