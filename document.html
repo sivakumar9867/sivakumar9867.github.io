@@ -164,59 +164,41 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
    image.src=raw;
    return;
  }
- async function verifyPdf(url){
+ async function loadPdf(){
+   setLoading('Please wait while the PDF is verified and opened.');
    const controller=new AbortController();
-   const timeout=setTimeout(()=>controller.abort(),6000);
+   const fetchTimeout=setTimeout(()=>controller.abort(),30000);
+   let objectUrl='';
    try{
-     const response=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{Range:'bytes=0-4'}});
+     // Fetch PDF bytes and render a same-origin Blob URL in the iframe.
+     // This prevents a source host's attachment disposition from forcing a download.
+     const response=await fetch(cacheBustedRaw,{mode:'cors',cache:'no-store',signal:controller.signal});
      if(!response.ok)throw new Error('PDF request failed');
      const contentType=(response.headers.get('content-type')||'').split(';',1)[0].trim().toLowerCase();
      if(contentType==='text/html'||contentType==='application/xhtml+xml')throw new Error('HTML response is not a PDF');
-     const reader=response.body&&response.body.getReader();
-     let sample;
-     if(reader){
-       const bytes=new Uint8Array(5);
-       let offset=0;
-       try{
-         while(offset<bytes.length){
-           const chunk=await reader.read();
-           if(chunk.done)break;
-           if(chunk.value){
-             const part=chunk.value.subarray(0,bytes.length-offset);
-             bytes.set(part,offset);
-             offset+=part.length;
-           }
-         }
-       }finally{await reader.cancel();}
-       sample=bytes.subarray(0,offset);
-     }else{
-       sample=new Uint8Array(await response.arrayBuffer());
-     }
-     const signature=sample&&sample.length>=5&&sample[0]===0x25&&sample[1]===0x50&&sample[2]===0x44&&sample[3]===0x46&&sample[4]===0x2d;
+     const blob=await response.blob();
+     const sample=new Uint8Array(await blob.slice(0,5).arrayBuffer());
+     const signature=sample.length===5&&sample[0]===0x25&&sample[1]===0x50&&sample[2]===0x44&&sample[3]===0x46&&sample[4]===0x2d;
      if(!signature)throw new Error('PDF signature missing');
-     return true;
-   }finally{clearTimeout(timeout);}
- }
- async function loadPdf(){
-   setLoading('Please wait while the PDF is verified and opened.');
-   try{
-     await verifyPdf(cacheBustedRaw);
+     objectUrl=URL.createObjectURL(new Blob([blob],{type:'application/pdf'}));
    }catch(_){
-     setState('PDF could not be loaded','The requested PDF is missing, unavailable, or could not be verified by this browser.');
+     setState('PDF could not be loaded','The requested PDF is missing, unavailable, or could not be fetched by this browser.');
      return;
-   }
+   }finally{clearTimeout(fetchTimeout);}
    let settled=false;
-   const timeout=setTimeout(()=>{
+   const viewerTimeout=setTimeout(()=>{
      if(!settled){
        settled=true;
        setState('PDF could not be opened','The browser did not open the PDF within the expected time. Return to the portfolio and try again.');
+       URL.revokeObjectURL(objectUrl);
      }
-   },8000);
+   },10000);
    pdf.addEventListener('load',function(){
      if(settled)return;
-     settled=true;clearTimeout(timeout);setPdfReady();showDownload(cacheBustedRaw,filename);
+     settled=true;clearTimeout(viewerTimeout);setPdfReady();showDownload(cacheBustedRaw,filename);
    },{once:true});
-   pdf.src=cacheBustedRaw+'#view=FitH';
+   pdf.src=objectUrl+'#view=FitH';
+   window.addEventListener('pagehide',function(){URL.revokeObjectURL(objectUrl);},{once:true});
  }
  loadPdf();
 })();
