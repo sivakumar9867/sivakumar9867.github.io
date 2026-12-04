@@ -81,7 +81,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
  raw=raw.replace(/\\/g,'/').replace(/^\/+/, '');
  // Allow local portfolio assets and read-only raw image files from Siva Kumar's own GitHub repositories.
  // All other absolute URLs and traversal paths are rejected.
- const allowed=/^assets\/[a-zA-Z0-9_./ -]+\.(pdf|jpg|jpeg|png|webp)$/i;
+ const allowed=/^assets\/[a-zA-Z0-9_./ -]+\.(pdf|jpg|jpeg|png|webp|svg)$/i;
  let remoteImage=false;
  try{const u=new URL(raw);remoteImage=u.protocol==='https:'&&u.hostname==='raw.githubusercontent.com'&&u.pathname.startsWith('/sivakumar9867/')&&/\.(jpg|jpeg|png|webp)$/i.test(u.pathname); }catch(_){ }
  const isAllowed=allowed.test(raw)||remoteImage;
@@ -124,7 +124,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
  }
  // Local files download directly; approved raw GitHub project screenshots are fetched as a file blob.
  download.addEventListener('click',function(e){if(remoteImage){e.preventDefault();saveImageFile();}});
- if(/\.(jpg|jpeg|png|webp)$/i.test(raw)){
+ if(/\.(jpg|jpeg|png|webp|svg)$/i.test(raw)){
    const stage=document.getElementById('image-stage'),zoomLabel=document.getElementById('zoom-level'),imageFilename=document.getElementById('image-filename');
    setLoading('Please wait while the image is loaded.');
    image.alt=title+' — certificate or document image';
