@@ -541,7 +541,7 @@ if(type==='category'){
     <div class="mono">PROJECT OVERVIEW</div><p>${esc(selected.overview)}</p>
     <h3>Environment / technologies</h3><p>${esc(selected.environment)}</p>
     <p class="aws-devops-history-note">The screenshots are historical internship evidence. They do not indicate that the AWS resources remain deployed.</p>
-    <div class="aws-detail-actions"><a href="https://github.com/sivakumar9867/AWS-DevOps-Internship">View source repository ↗</a><a href="https://github.com/sivakumar9867/AWS-DevOps-Internship#readme">Read project README ↗</a>${projectKey==='vpc-peering'?'<a class="primary" href="https://github.com/sivakumar9867/AWS-DevOps-Internship/blob/main/Mini_Project_1/EWB_VPC_Peering.pdf" target="_blank" rel="noopener noreferrer">View Project Report PDF ↗</a>':''}</div>
+    <div class="aws-detail-actions"><a href="https://github.com/sivakumar9867/AWS-DevOps-Internship">View source repository ↗</a><a href="https://github.com/sivakumar9867/AWS-DevOps-Internship#readme">Read project README ↗</a>${projectKey==='vpc-peering'?'<a class="primary" href="./document.html?file='+encodeURIComponent('https://raw.githubusercontent.com/sivakumar9867/AWS-DevOps-Internship/main/Mini_Project_1/EWB_VPC_Peering.pdf')+'&amp;title='+encodeURIComponent('Mini Project 1 — AWS VPC Peering Report')+'&amp;back=aws-devops-vpc">View Project Report PDF ↗</a>':''}</div>
    </section>
    <div class="aws-category-summary"><span class="mono">${selected.files.length} SCREENSHOTS</span><p>Select any image to open it in the full-size document viewer.</p></div>
    <div class="aws-detail-evidence-grid aws-devops-evidence-grid">${cards}</div>`;
