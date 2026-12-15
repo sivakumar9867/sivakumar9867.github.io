@@ -15,7 +15,7 @@ The homepage introduces Siva Kumar as a developer focused on building scalable a
 - LeetCode / DSA practice feature linking to a C++ repository with problem-wise solutions, topic-wise practice and a progress dashboard
 - Skills across programming, development, tools, AI/ML and AWS cloud technologies
 - AWS Labs: two vertically stacked featured field notes (VPC Peering and AWS & DevOps practical work), 17 individual AWS task detail pages, previews, technical steps, learning outcomes and evidence PDFs
-- Certificates, including internship credentials, the SAP Generative AI Developer certification, the NPTEL Elite Introduction to Internet of Things certificate and a clearly marked DevOps certificate placeholder
+- Certificates, including internship credentials, the SAP Generative AI Developer certification, the NPTEL Elite Introduction to Internet of Things certificate and the EWB AWS With DevOps Internship Completion Certificate
 - Additional certificates with previews and source documents
 - Academic Honors & Scholarships, including the Yuva Unstoppable Merit Scholarship
 - Contact links, resume and cover-letter document-viewer links, and a document viewer for PDFs and certificate images
