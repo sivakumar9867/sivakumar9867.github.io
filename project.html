@@ -493,6 +493,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .skip-link{position:fixed;top:8px;left:8px;z-index:300;transform:translateY(-160%);padding:10px 14px;background:var(--ink);color:#fffdf7;border:2px solid #fffdf7;font-weight:700;line-height:1.3;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .skip-link:focus{transform:translateY(0);outline:3px solid var(--accent);outline-offset:3px}
 #main-content,#detail{scroll-margin-top:100px}
+.secret-santa-detail .detail-shot img{width:100%;height:auto;aspect-ratio:1.88/1;object-fit:contain}
+@media(max-width:680px){.secret-santa-detail .detail-shot h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;height:2.8em;min-height:2.8em;max-height:2.8em;flex:0 0 2.8em;overflow:hidden}.secret-santa-detail .detail-shot p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;height:4.5em;min-height:4.5em;max-height:4.5em;flex:0 0 4.5em;overflow:hidden}}
 /* AWS & DevOps project selector cards */
 .aws-devops-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
 .aws-devops-choice-card{display:flex;flex-direction:column;min-width:0;height:100%;border:1px solid var(--rule);background:var(--surface);transition:border-color .16s,transform .16s}
@@ -574,14 +576,64 @@ projects['aws-devops'] = {
  readme: 'https://github.com/sivakumar9867/AWS-DevOps-Internship#readme',
  shots: []
 };
+projects.salary.number = '03';
+projects['mana-cinema'].number = '04';
+projects['marks-lab'].number = '05';
+projects['aws-devops'].number = '06';
+projects['secret-santa-sorted'] = {
+ number: '02',
+ category: 'AWS SERVERLESS',
+ stack: 'PYTHON 3.13 · LAMBDA · API GATEWAY · DYNAMODB · S3 · CLOUDFRONT · SAM / CLOUDFORMATION · CLOUDWATCH',
+ title: 'Secret Santa, Sorted',
+ summary: 'A browser-based Secret Santa gift-exchange application with an AWS serverless backend. Organisers can create exchanges, register participants, generate one-to-one assignments and share private participant links to view assigned recipients and manage gift preferences.',
+ overview: 'I contributed to Team ByteForce’s browser-based gift-exchange application; the repository lists Siva Kumar as a contributor. Organisers create exchanges, register participants and generate one-to-one draws without self-assignment. Participants open private links to see their assigned recipient and manage gift preferences.',
+ featureTitle: 'Key features',
+ features: [
+  'Create exchanges with a name, organiser, budget and date.',
+  'Register 2–40 participants, with optional email details.',
+  'Generate one-to-one assignments with no self-assignment.',
+  'Generate private participant links for each draw.',
+  'View assigned recipients and manage gift preferences through participant pages.',
+  'Validate required fields and reject missing, invalid or expired access tokens.'
+ ],
+ implementationTitle: 'Architecture & Technology',
+ implementation: 'The browser frontend is stored in a private Amazon S3 bucket and delivered through CloudFront Origin Access Control, which redirects viewers to HTTPS. The browser calls API Gateway directly; API Gateway invokes AWS Lambda on Python 3.13, which stores exchange, participant, assignment and token-access records in DynamoDB. CloudWatch receives Lambda logs. AWS SAM and CloudFormation define the resources; deploying the stack and uploading the frontend are separate steps.',
+ comparison: [],
+ note: 'Email delivery, invitations and notifications (including SES) are not implemented; organisers distribute participant links manually. Participants have no accounts or password sign-in. Organiser recovery, resuming an exchange after refresh and participant-link reissue are not implemented; organiser state is browser-held and the organiser token cannot be recovered. Participant links are bearer credentials that expire after 30 days. The owner confirmed that old participant links visible in these historical screenshots have expired. Screenshots do not establish current deployment status. The repository credits Team ByteForce and lists Siva Kumar as a contributor. Its README documents incompatibilities in the fake-table assignment test; the suite has not been run to confirm its current outcome.',
+ repository: 'https://github.com/sivakumar9867/secret-santa-sorted',
+ readme: 'https://github.com/sivakumar9867/secret-santa-sorted/blob/main/README.md',
+ shots: [
+  ['01-aws-cloudformation-stack.png', 'CloudFormation stack outputs', 'CloudShell shows a completed stack operation and historical API, frontend, bucket and DynamoDB outputs.', 'assets/secret-santa-sorted/'],
+  ['02-aws-deployed-resources.png', 'CloudFormation resources', 'The CloudFormation console lists stack resources and their captured completion states.', 'assets/secret-santa-sorted/'],
+  ['03-aws-dynamodb-table.png', 'DynamoDB table configuration', 'The table uses string partition and sort keys, PK and SK, with on-demand capacity; no items are shown in this capture.', 'assets/secret-santa-sorted/'],
+  ['04a-aws-lambda-function.png', 'Lambda function and API trigger', 'The Lambda console shows the function overview, API Gateway trigger and app.py source view.', 'assets/secret-santa-sorted/'],
+  ['04b-aws-lambda-runtime.png', 'Lambda Python runtime', 'The runtime configuration shows Python 3.13 and the app.lambda_handler entry point.', 'assets/secret-santa-sorted/'],
+  ['05-aws-api-gateway.png', 'API Gateway Prod stage', 'The console shows the Prod stage, invoke URL and stage logging and tracing settings.', 'assets/secret-santa-sorted/'],
+  ['06-homepage.png', 'Exchange setup', 'The browser frontend presents the exchange name, organiser, budget and date fields.', 'assets/secret-santa-sorted/'],
+  ['07-create-event.png', 'Required-field validation', 'The browser displays its required-field validation message when the organiser name is missing.', 'assets/secret-santa-sorted/'],
+  ['08-event-created.png', 'Exchange created', 'The confirmation shows a created exchange; the organiser token and event ID are obscured in this capture.', 'assets/secret-santa-sorted/'],
+  ['09-participants-added.png', 'Participants registered', 'The organiser workflow shows participants after registration and the resulting participant-link actions.', 'assets/secret-santa-sorted/'],
+  ['10-assignments-generated.png', 'Assignments generated', 'The organiser workflow shows the completed one-to-one draw and participant links.', 'assets/secret-santa-sorted/'],
+  ['11a-participant-one-private-draw.png', 'Participant one’s private draw', 'A participant page shows the assigned recipient and gift-preference workflow.', 'assets/secret-santa-sorted/'],
+  ['11b-participant-two-private-draw.png', 'Participant two’s private draw', 'A second participant page shows the draw from that participant’s private link.', 'assets/secret-santa-sorted/'],
+  ['12-invalid-token-rejected.png', 'Invalid or expired link', 'The participant page rejects a private link when its token is invalid or expired.', 'assets/secret-santa-sorted/'],
+  ['13-missing-token-rejected.png', 'Missing access token', 'A participant page opened without its access token displays a missing-token message.', 'assets/secret-santa-sorted/'],
+  ['14-required-field-validation.png', 'Required-field validation — second capture', 'A second browser capture shows native required-field validation on the exchange form.', 'assets/secret-santa-sorted/'],
+  ['15-cloudwatch-lambda-logs.png', 'CloudWatch Lambda logs', 'CloudWatch displays Lambda runtime and invocation records, including INIT, START, END and REPORT events.', 'assets/secret-santa-sorted/'],
+  ['16-cloudfront-website-https.png', 'CloudFront-hosted frontend', 'The application homepage is shown at a CloudFront domain; the captured address-bar scheme is not legible enough to verify HTTPS.', 'assets/secret-santa-sorted/']
+ ]
+};
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list = arr => '<ul>'+arr.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
 const id = new URLSearchParams(location.search).get('project') || 'sap';
 const p = projects[id];
 const root = document.getElementById('project-content');
+root.classList.toggle('secret-santa-detail',id==='secret-santa-sorted');
 if(!p){root.innerHTML='<div class="detail-head"><div><div class="mono">PROJECT NOT FOUND</div><h1>Project unavailable</h1><p>The selected project could not be found.</p></div><div class="detail-nav"><a href="./index.html#projects">← Back to Projects</a></div></div>';}
 else {
  const comparison = p.comparison?.length ? '<h3>Evaluation / reference points</h3><table class="detail-table"><thead><tr><th>Item</th><th>Result</th></tr></thead><tbody>'+p.comparison.map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td></tr>').join('')+'</tbody></table>' : '';
+ const featureTitle = esc(p.featureTitle || 'Key capabilities');
+ const implementationTitle = esc(p.implementationTitle || 'Implementation & technology');
  const renderShotCards = shotList => (shotList||[]).map(s=>{
    const src = s.length===4 ? s[3]+s[0] : 'https://raw.githubusercontent.com/sivakumar9867/'+(id==='mana-cinema'?'movie-recommendation-system':'marks-calculator')+'/main/'+(id==='mana-cinema'?'screenshots/':'assets/screenshots/')+s[0];
    const fullViewer='./document.html?file='+encodeURIComponent(src)+'&title='+encodeURIComponent(s[1])+'&back=projects';
@@ -606,7 +658,7 @@ else {
  const sapCredly = p.credly ? '<a href="'+esc(p.credly)+'">Verify SAP certification ↗</a>' : '';
  const illustration = id==='portfolio' ? '<div class="detail-illustration"><div class="mono detail-kicker">PORTFOLIO INFORMATION ARCHITECTURE</div><pre>Home / Introduction\n  ├─ About & experience\n  ├─ Selected project case studies\n  ├─ AWS Labs & evidence\n  ├─ Skills & credentials\n  └─ Contact & resume</pre></div>' : id==='aws-devops' ? '<div class="detail-illustration"><div class="mono detail-kicker">PRACTICAL WORK / LEARNING NOTES</div><pre>Amazon Linux 2023 EC2\n  ├─ SSH / security-group access\n  ├─ WinSCP / SFTP file transfer\n  ├─ Apache → custom page → browser verification\n  ├─ EC2 User Data · EBS volumes / snapshots\n  └─ Learning topics: Git/GitHub · CI/CD · Docker\n      No automated CI/CD pipeline claimed</pre></div>' : '';
  root.innerHTML = '<div class="detail-head"><div><div class="mono">'+esc(p.number)+' / '+esc(p.category)+' · '+esc(p.stack)+'</div><h1>'+esc(p.title)+'</h1><p>'+esc(p.summary)+'</p></div><div class="detail-nav"><a href="./index.html#projects">← Back to Projects</a><a href="./index.html#home">← Back to Portfolio</a></div></div>'+
- '<div class="detail-grid"><section class="detail-panel"><div class="mono detail-kicker">PROJECT OVERVIEW</div><h2>What I built</h2><p>'+esc(p.overview)+'</p><h3>Key capabilities</h3>'+list(p.features)+'<h3>Implementation & technology</h3><p>'+esc(p.implementation)+'</p>'+comparison+'<h3>Project notes</h3><p>'+esc(p.note)+'</p>'+illustration+'<div class="detail-actions"><a class="primary" href="'+esc(p.repository)+'">View repository ↗</a><a href="'+esc(p.readme)+'">Read project README ↗</a>'+sapCredly+'</div></section><section><div class="mono detail-kicker">'+(isAwsDevops?'SELECT A PROJECT · 2 PROJECTS':'PROJECT EVIDENCE · '+evidenceCount+' SCREENSHOTS')+'</div>'+(isAwsDevops?awsDevopsChoices:(shots?(evidenceGroups?shots:'<div class="detail-gallery">'+shots+'</div>'):'<div class="detail-illustration"><div class="mono detail-kicker">IMPLEMENTATION NOTES</div><pre>'+esc(p.implementation)+'</pre></div>'))+'</section></div>';
+ '<div class="detail-grid"><section class="detail-panel"><div class="mono detail-kicker">PROJECT OVERVIEW</div><h2>What I built</h2><p>'+esc(p.overview)+'</p><h3>'+featureTitle+'</h3>'+list(p.features)+'<h3>'+implementationTitle+'</h3><p>'+esc(p.implementation)+'</p>'+comparison+'<h3>Project notes</h3><p>'+esc(p.note)+'</p>'+illustration+'<div class="detail-actions"><a class="primary" href="'+esc(p.repository)+'">View repository ↗</a><a href="'+esc(p.readme)+'">Read project README ↗</a>'+sapCredly+'</div></section><section><div class="mono detail-kicker">'+(isAwsDevops?'SELECT A PROJECT · 2 PROJECTS':'PROJECT EVIDENCE · '+evidenceCount+' SCREENSHOTS')+'</div>'+(isAwsDevops?awsDevopsChoices:(shots?(evidenceGroups?shots:'<div class="detail-gallery">'+shots+'</div>'):'<div class="detail-illustration"><div class="mono detail-kicker">IMPLEMENTATION NOTES</div><pre>'+esc(p.implementation)+'</pre></div>'))+'</section></div>';
  root.querySelectorAll('.detail-shot img').forEach(img=>img.addEventListener('error',()=>img.classList.add('image-failed'),{once:true}));
  document.title=p.title+' | Siva Kumar · Portfolio 2026';
 }
