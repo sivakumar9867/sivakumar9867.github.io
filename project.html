@@ -493,7 +493,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .skip-link{position:fixed;top:8px;left:8px;z-index:300;transform:translateY(-160%);padding:10px 14px;background:var(--ink);color:#fffdf7;border:2px solid #fffdf7;font-weight:700;line-height:1.3;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .skip-link:focus{transform:translateY(0);outline:3px solid var(--accent);outline-offset:3px}
 #main-content,#detail{scroll-margin-top:100px}
-.secret-santa-detail .detail-shot img{width:100%;height:auto;aspect-ratio:1.88/1;object-fit:contain}
+.secret-santa-detail .detail-shot img{width:100%;height:auto;aspect-ratio:1.88/1;object-fit:cover!important;object-position:center!important}
 @media(max-width:680px){.secret-santa-detail .detail-shot h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;height:2.8em;min-height:2.8em;max-height:2.8em;flex:0 0 2.8em;overflow:hidden}.secret-santa-detail .detail-shot p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;height:4.5em;min-height:4.5em;max-height:4.5em;flex:0 0 4.5em;overflow:hidden}}
 /* AWS & DevOps project selector cards */
 .aws-devops-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
@@ -586,20 +586,20 @@ projects['secret-santa-sorted'] = {
  stack: 'PYTHON 3.13 · LAMBDA · API GATEWAY · DYNAMODB · S3 · CLOUDFRONT · SAM / CLOUDFORMATION · CLOUDWATCH',
  title: 'Secret Santa, Sorted',
  summary: 'A browser-based Secret Santa gift-exchange application with an AWS serverless backend. Organisers can create exchanges, register participants, generate one-to-one assignments and share private participant links to view assigned recipients and manage gift preferences.',
- overview: 'I contributed to Team ByteForce’s browser-based gift-exchange application; the repository lists Siva Kumar as a contributor. Organisers create exchanges, register participants and generate one-to-one draws without self-assignment. Participants open private links to see their assigned recipient and manage gift preferences.',
+ overview: 'As the sole member of Team ByteForce, I developed Secret Santa, Sorted — a browser-based gift-exchange application powered by AWS serverless services. The application supports exchange creation, participant registration, one-to-one assignment generation without self-assignment, and private participant links for viewing assigned recipients and managing gift preferences.',
  featureTitle: 'Key features',
  features: [
-  'Create exchanges with a name, organiser, budget and date.',
-  'Register 2–40 participants, with optional email details.',
-  'Generate one-to-one assignments with no self-assignment.',
-  'Generate private participant links for each draw.',
-  'View assigned recipients and manage gift preferences through participant pages.',
-  'Validate required fields and reject missing, invalid or expired access tokens.'
+  'Implemented exchange creation with a name, organiser, budget and date.',
+  'Built participant registration for 2–40 participants, with optional email details.',
+  'Developed one-to-one assignment generation without self-assignment.',
+  'Implemented private participant-link generation for each draw.',
+  'Created participant pages for viewing assigned recipients and managing gift preferences.',
+  'Added required-field validation and rejection of missing, invalid or expired access tokens.'
  ],
  implementationTitle: 'Architecture & Technology',
  implementation: 'The browser frontend is stored in a private Amazon S3 bucket and delivered through CloudFront Origin Access Control, which redirects viewers to HTTPS. The browser calls API Gateway directly; API Gateway invokes AWS Lambda on Python 3.13, which stores exchange, participant, assignment and token-access records in DynamoDB. CloudWatch receives Lambda logs. AWS SAM and CloudFormation define the resources; deploying the stack and uploading the frontend are separate steps.',
  comparison: [],
- note: 'Email delivery, invitations and notifications (including SES) are not implemented; organisers distribute participant links manually. Participants have no accounts or password sign-in. Organiser recovery, resuming an exchange after refresh and participant-link reissue are not implemented; organiser state is browser-held and the organiser token cannot be recovered. Participant links are bearer credentials that expire after 30 days. The owner confirmed that old participant links visible in these historical screenshots have expired. Screenshots do not establish current deployment status. The repository credits Team ByteForce and lists Siva Kumar as a contributor. Its README documents incompatibilities in the fake-table assignment test; the suite has not been run to confirm its current outcome.',
+ note: 'Email delivery, invitations and notifications through Amazon SES are not implemented. Organisers distribute participant links manually. Participant accounts and password-based sign-in are not available. Organiser recovery, resuming an exchange after refresh and participant-link reissue are also not implemented. Organiser state is held in the browser, and the organiser token cannot be recovered. Participant links act as bearer credentials and expire after 30 days. The links visible in the historical screenshots have expired. Screenshots do not establish the application\'s current deployment status.',
  repository: 'https://github.com/sivakumar9867/secret-santa-sorted',
  readme: 'https://github.com/sivakumar9867/secret-santa-sorted/blob/main/README.md',
  shots: [
