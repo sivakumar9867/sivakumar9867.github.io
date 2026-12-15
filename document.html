@@ -180,7 +180,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
      const sample=new Uint8Array(await blob.slice(0,5).arrayBuffer());
      const signature=sample.length===5&&sample[0]===0x25&&sample[1]===0x50&&sample[2]===0x44&&sample[3]===0x46&&sample[4]===0x2d;
      if(!signature)throw new Error('PDF signature missing');
-     objectUrl=URL.createObjectURL(new Blob([blob],{type:'application/pdf'}));
+     // Keep the resume on its original same-origin path so the browser PDF toolbar
+     // displays Siva_Kumar_Resume.pdf instead of the generated blob UUID.
+     // Other PDFs continue using a Blob URL to preserve their existing behaviour.
+     objectUrl=resumeAsset?cacheBustedRaw:URL.createObjectURL(new Blob([blob],{type:'application/pdf'}));
    }catch(_){
      setState('PDF could not be loaded','The requested PDF is missing, unavailable, or could not be fetched by this browser.');
      return;
@@ -190,7 +193,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
      if(!settled){
        settled=true;
        setState('PDF could not be opened','The browser did not open the PDF within the expected time. Return to the portfolio and try again.');
-       URL.revokeObjectURL(objectUrl);
+       if(objectUrl.startsWith('blob:'))URL.revokeObjectURL(objectUrl);
      }
    },10000);
    pdf.addEventListener('load',function(){
@@ -198,7 +201,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
      settled=true;clearTimeout(viewerTimeout);setPdfReady();showDownload(cacheBustedRaw,filename);
    },{once:true});
    pdf.src=objectUrl+'#view=FitH';
-   window.addEventListener('pagehide',function(){URL.revokeObjectURL(objectUrl);},{once:true});
+   window.addEventListener('pagehide',function(){if(objectUrl.startsWith('blob:'))URL.revokeObjectURL(objectUrl);},{once:true});
  }
  loadPdf();
 })();
