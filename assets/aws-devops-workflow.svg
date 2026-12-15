@@ -1,44 +1,81 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
-<title id="title">AWS and DevOps internship practical work and learning topics</title>
-<desc id="desc">Historical practical workflow: configure Amazon Linux EC2 access, transfer files, install Apache, verify a custom web page in a browser. Git and GitHub, CI/CD, and Docker are shown separately as learning topics, not an automated pipeline.</desc>
+<title id="title">EC2 web server practical — access and hosting architecture</title>
+<desc id="desc">A Windows operator connects to an Amazon Linux 2023 EC2 instance using SSH and WinSCP SFTP on port 22. An Elastic IP and security group expose SSH only to the operator IPv4 address and HTTP port 80 to the internet. Apache serves a custom HTML page. A separate Day 10 lab covered EC2 User Data and EBS volumes and snapshots.</desc>
 <defs>
  <style>
- .eyebrow{font:600 18px 'DM Mono',monospace;letter-spacing:3px;fill:#a94f37}.title{font:700 35px 'DM Sans',Arial,sans-serif;fill:#252e28}.small{font:500 18px 'DM Sans',Arial,sans-serif;fill:#6d786f}.label{font:700 20px 'DM Sans',Arial,sans-serif;fill:#34483d}.micro{font:500 16px 'DM Mono',monospace;fill:#6d786f}.panel{fill:#fbf9f2;stroke:#aeb5a6;stroke-width:2}.practical{fill:#e5e8dd;stroke:#647963;stroke-width:2}.learning{fill:#f5e7df;stroke:#a94f37;stroke-width:2}.arrow{stroke:#647963;stroke-width:4;fill:none;stroke-linecap:round}.copper{stroke:#a94f37;stroke-width:3;fill:none;stroke-linecap:round}
+  .eyebrow{font:600 18px 'DM Mono',monospace;letter-spacing:2.8px;fill:#a94f37}
+  .title{font:700 34px 'DM Sans',Arial,sans-serif;fill:#252e28}
+  .sub{font:500 19px 'DM Sans',Arial,sans-serif;fill:#68736a}
+  .label{font:700 21px 'DM Sans',Arial,sans-serif;fill:#34483d}
+  .body{font:500 18px 'DM Sans',Arial,sans-serif;fill:#56645a}
+  .micro{font:500 15px 'DM Mono',monospace;fill:#68736a}
+  .tiny{font:500 13px 'DM Mono',monospace;fill:#68736a}
+  .panel{fill:#fbf9f2;stroke:#cbc9bd;stroke-width:1.7}
+  .cloud{fill:#e5e8dd;stroke:#879682;stroke-width:2}
+  .client{fill:#fbf9f2;stroke:#b7b8aa;stroke-width:1.8}
+  .sg{fill:#f5e7df;stroke:#bd8c7a;stroke-width:1.8}
+  .ec2{fill:#fbf9f2;stroke:#647963;stroke-width:2.3}
+  .inner{fill:#f3f0e7;stroke:#b9bdaf;stroke-width:1.5}
+  .day10{fill:#eef0e7;stroke:#879682;stroke-width:1.6}
+  .copper{fill:none;stroke:#a94f37;stroke-width:3.5;stroke-linecap:round}
+  .sage{fill:none;stroke:#647963;stroke-width:3;stroke-linecap:round}
  </style>
- <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#647963"/></marker>
+ <marker id="arrowCopper" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a94f37"/></marker>
+ <marker id="arrowSage" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#647963"/></marker>
 </defs>
 <rect width="1600" height="820" fill="#f3f0e7"/>
-<rect x="24" y="24" width="1552" height="772" fill="none" stroke="#cbc9bd" stroke-width="2"/>
-<text x="72" y="84" class="eyebrow">AWS &amp; DEVOPS / FIELD NOTE 02</text>
-<text x="72" y="137" class="title">A manually configured EC2 web-server practical</text>
-<text x="72" y="174" class="small">Documented internship work · historical workflow, not a current deployment</text>
-<rect x="72" y="218" width="1456" height="324" rx="4" class="panel"/>
-<text x="108" y="263" class="eyebrow">PRACTICAL IMPLEMENTATION</text>
-<rect x="112" y="312" width="292" height="156" rx="4" class="practical"/>
-<text x="258" y="355" text-anchor="middle" class="label">Amazon Linux 2023</text>
-<text x="258" y="389" text-anchor="middle" class="small">EC2 instance</text>
-<text x="258" y="432" text-anchor="middle" class="micro">SSH · security groups</text>
-<path d="M414 390H484" class="arrow" marker-end="url(#arrow)"/>
-<rect x="500" y="312" width="292" height="156" rx="4" class="practical"/>
-<text x="646" y="355" text-anchor="middle" class="label">Connect &amp; transfer</text>
-<text x="646" y="389" text-anchor="middle" class="small">WinSCP / SFTP</text>
-<text x="646" y="432" text-anchor="middle" class="micro">Elastic IP · file copy</text>
-<path d="M802 390H872" class="arrow" marker-end="url(#arrow)"/>
-<rect x="888" y="312" width="292" height="156" rx="4" class="practical"/>
-<text x="1034" y="355" text-anchor="middle" class="label">Install &amp; configure</text>
-<text x="1034" y="389" text-anchor="middle" class="small">Apache · custom page</text>
-<text x="1034" y="432" text-anchor="middle" class="micro">EC2 User Data also recorded</text>
-<path d="M1190 390H1260" class="arrow" marker-end="url(#arrow)"/>
-<rect x="1276" y="312" width="212" height="156" rx="4" class="practical"/>
-<text x="1382" y="355" text-anchor="middle" class="label">Verify</text>
-<text x="1382" y="389" text-anchor="middle" class="small">Browser check</text>
-<text x="1382" y="432" text-anchor="middle" class="micro">HTTP page response</text>
-<rect x="72" y="580" width="1456" height="150" rx="4" class="learning"/>
-<text x="108" y="625" class="eyebrow">LEARNING TOPICS IN NOTES · NOT IMPLEMENTED PIPELINE STAGES</text>
-<text x="148" y="687" class="label">Git / GitHub</text>
-<text x="586" y="687" class="label">CI/CD concepts</text>
-<text x="1032" y="687" class="label">Docker concepts</text>
-<path d="M270 680H470" class="copper"/>
-<path d="M733 680H918" class="copper"/>
-<text x="72" y="770" class="micro">NO GITHUB → AWS AUTOMATION DEPICTED · NO CODEPIPELINE / CODEBUILD / CODEDEPLOY EVIDENCE</text>
+<rect x="22" y="22" width="1556" height="776" fill="none" stroke="#cbc9bd" stroke-width="2"/>
+<text x="64" y="72" class="eyebrow">AWS &amp; DEVOPS / FIELD NOTE 02</text>
+<text x="64" y="118" class="title">EC2 web server — access &amp; hosting architecture</text>
+<text x="64" y="151" class="sub">Amazon Linux 2023 · Elastic IP · SSH / SFTP · Apache HTTP Server · historical practical</text>
+<rect x="64" y="236" width="300" height="350" rx="4" class="client"/>
+<text x="92" y="278" class="eyebrow">CLIENT DEVICE</text>
+<text x="92" y="319" class="label">Windows laptop</text>
+<rect x="92" y="344" width="244" height="58" rx="3" class="inner"/>
+<text x="112" y="380" class="body">PowerShell / OpenSSH</text>
+<rect x="92" y="416" width="244" height="58" rx="3" class="inner"/>
+<text x="112" y="452" class="body">WinSCP / SFTP</text>
+<rect x="92" y="488" width="244" height="58" rx="3" class="inner"/>
+<text x="112" y="524" class="body">Web browser</text>
+<text x="92" y="568" class="tiny">Operator source IP restricted to /32</text>
+<rect x="414" y="208" width="1122" height="408" rx="5" class="cloud"/>
+<text x="448" y="250" class="eyebrow">AWS ENVIRONMENT / EC2</text>
+<rect x="448" y="288" width="260" height="274" rx="4" class="sg"/>
+<text x="474" y="330" class="label">Security group</text>
+<text x="474" y="364" class="micro">INBOUND RULES</text>
+<line x1="474" y1="382" x2="682" y2="382" stroke="#d7b9aa"/>
+<text x="474" y="418" class="label">SSH · TCP 22</text>
+<text x="474" y="444" class="micro">Operator public IP /32</text>
+<line x1="474" y1="463" x2="682" y2="463" stroke="#d7b9aa"/>
+<text x="474" y="499" class="label">HTTP · TCP 80</text>
+<text x="474" y="525" class="micro">0.0.0.0/0</text>
+<rect x="758" y="270" width="742" height="312" rx="4" class="ec2"/>
+<text x="790" y="311" class="eyebrow">EC2 INSTANCE</text>
+<text x="790" y="350" class="label">Amazon Linux 2023 · t2.micro</text>
+<text x="790" y="379" class="micro">Elastic IP associated with the instance during the practical</text>
+<rect x="790" y="404" width="318" height="143" rx="3" class="inner"/>
+<text x="816" y="443" class="label">Linux user home</text>
+<text x="816" y="472" class="body">/home/ec2-user/</text>
+<text x="816" y="510" class="micro">Files copied from laptop using SFTP</text>
+<rect x="1130" y="404" width="338" height="143" rx="3" class="inner"/>
+<text x="1156" y="443" class="label">Apache HTTP Server</text>
+<text x="1156" y="472" class="body">/var/www/html/index.html</text>
+<text x="1156" y="510" class="micro">Custom page served over HTTP</text>
+<path d="M364 374H448" class="copper" marker-end="url(#arrowCopper)"/>
+<text x="374" y="353" class="tiny">SSH / 22</text>
+<path d="M364 445H448" class="sage" marker-end="url(#arrowSage)"/>
+<text x="374" y="426" class="tiny">SFTP / 22</text>
+<path d="M364 518H448" class="copper" marker-end="url(#arrowCopper)"/>
+<text x="374" y="499" class="tiny">HTTP / 80</text>
+<path d="M708 421H758" class="sage" marker-end="url(#arrowSage)"/>
+<path d="M1108 475H1130" class="copper" marker-end="url(#arrowCopper)"/>
+<rect x="64" y="650" width="1472" height="112" rx="4" class="panel"/>
+<text x="92" y="686" class="eyebrow">SEPARATE DAY 10 LAB · NOT A CI/CD PIPELINE</text>
+<rect x="92" y="704" width="580" height="42" rx="3" class="day10"/>
+<text x="114" y="731" class="micro">EC2 User Data -> launch-time Apache setup</text>
+<rect x="694" y="704" width="500" height="42" rx="3" class="day10"/>
+<text x="716" y="731" class="micro">EBS volume attachment -> snapshot</text>
+<text x="1220" y="720" class="tiny">After the practical:</text>
+<text x="1220" y="742" class="tiny">EC2 terminated · Elastic IP released</text>
+<text x="64" y="790" class="tiny">Historical evidence only · Git / CI/CD and Docker appear as learning topics; no automated pipeline or Docker deployment is represented.</text>
 </svg>
