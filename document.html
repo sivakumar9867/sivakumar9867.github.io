@@ -82,14 +82,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
  // Allow local portfolio assets and read-only raw image files from Siva Kumar's own GitHub repositories.
  // All other absolute URLs and traversal paths are rejected.
  const allowed=/^assets\/[a-zA-Z0-9_./ -]+\.(pdf|jpg|jpeg|png|webp|svg)$/i;
- let remoteImage=false;
- try{const u=new URL(raw);remoteImage=u.protocol==='https:'&&u.hostname==='raw.githubusercontent.com'&&u.pathname.startsWith('/sivakumar9867/')&&/\.(jpg|jpeg|png|webp)$/i.test(u.pathname); }catch(_){ }
- const isAllowed=allowed.test(raw)||remoteImage;
+ let remoteImage=false,remotePdf=false;
+ try{
+   const u=new URL(raw);
+   const isApprovedRawFile=u.protocol==='https:'&&u.hostname==='raw.githubusercontent.com'&&u.pathname.startsWith('/sivakumar9867/');
+   remoteImage=isApprovedRawFile&&/\.(jpg|jpeg|png|webp)$/i.test(u.pathname);
+   remotePdf=isApprovedRawFile&&/\.pdf$/i.test(u.pathname);
+ }catch(_){ }
+ const isAllowed=allowed.test(raw)||remoteImage||remotePdf;
  const heading=document.getElementById('title'),download=document.getElementById('download'),content=document.getElementById('content'),backButton=document.getElementById('back'),state=document.getElementById('viewer-state'),pdf=document.getElementById('pdf'),imageViewer=document.getElementById('image-viewer'),image=document.getElementById('image'),imageDownload=document.getElementById('image-download');
  heading.textContent=title;document.title=title+' | Siva Kumar · Portfolio 2026';
  
- const sectionMap={aws:'aws',certificates:'certificates','foundation-future':'additional-certifications',experience:'experience',projects:'projects',home:'home'};
- backButton.href='./index.html#'+(sectionMap[back]||'home');
+ const sectionMap={aws:'./index.html#aws',certificates:'./index.html#certificates','foundation-future':'./index.html#additional-certifications',experience:'./index.html#experience',projects:'./index.html#projects',home:'./index.html#home','aws-devops':'./project.html?project=aws-devops','aws-devops-vpc':'./aws-project.html?type=devops-project&project=vpc-peering'};
+ backButton.href=sectionMap[back]||'./index.html#home';
  // Same-tab links make browser Back work naturally. The visible Back button uses history when possible.
  backButton.addEventListener('click',function(e){
    if(history.length>1 && document.referrer){
@@ -159,59 +164,41 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
    image.src=raw;
    return;
  }
- async function verifyPdf(url){
+ async function loadPdf(){
+   setLoading('Please wait while the PDF is verified and opened.');
    const controller=new AbortController();
-   const timeout=setTimeout(()=>controller.abort(),6000);
+   const fetchTimeout=setTimeout(()=>controller.abort(),30000);
+   let objectUrl='';
    try{
-     const response=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{Range:'bytes=0-4'}});
+     // Fetch PDF bytes and render a same-origin Blob URL in the iframe.
+     // This prevents a source host's attachment disposition from forcing a download.
+     const response=await fetch(cacheBustedRaw,{mode:'cors',cache:'no-store',signal:controller.signal});
      if(!response.ok)throw new Error('PDF request failed');
      const contentType=(response.headers.get('content-type')||'').split(';',1)[0].trim().toLowerCase();
      if(contentType==='text/html'||contentType==='application/xhtml+xml')throw new Error('HTML response is not a PDF');
-     const reader=response.body&&response.body.getReader();
-     let sample;
-     if(reader){
-       const bytes=new Uint8Array(5);
-       let offset=0;
-       try{
-         while(offset<bytes.length){
-           const chunk=await reader.read();
-           if(chunk.done)break;
-           if(chunk.value){
-             const part=chunk.value.subarray(0,bytes.length-offset);
-             bytes.set(part,offset);
-             offset+=part.length;
-           }
-         }
-       }finally{await reader.cancel();}
-       sample=bytes.subarray(0,offset);
-     }else{
-       sample=new Uint8Array(await response.arrayBuffer());
-     }
-     const signature=sample&&sample.length>=5&&sample[0]===0x25&&sample[1]===0x50&&sample[2]===0x44&&sample[3]===0x46&&sample[4]===0x2d;
+     const blob=await response.blob();
+     const sample=new Uint8Array(await blob.slice(0,5).arrayBuffer());
+     const signature=sample.length===5&&sample[0]===0x25&&sample[1]===0x50&&sample[2]===0x44&&sample[3]===0x46&&sample[4]===0x2d;
      if(!signature)throw new Error('PDF signature missing');
-     return true;
-   }finally{clearTimeout(timeout);}
- }
- async function loadPdf(){
-   setLoading('Please wait while the PDF is verified and opened.');
-   try{
-     await verifyPdf(cacheBustedRaw);
+     objectUrl=URL.createObjectURL(new Blob([blob],{type:'application/pdf'}));
    }catch(_){
-     setState('PDF could not be loaded','The requested PDF is missing, unavailable, or could not be verified by this browser.');
+     setState('PDF could not be loaded','The requested PDF is missing, unavailable, or could not be fetched by this browser.');
      return;
-   }
+   }finally{clearTimeout(fetchTimeout);}
    let settled=false;
-   const timeout=setTimeout(()=>{
+   const viewerTimeout=setTimeout(()=>{
      if(!settled){
        settled=true;
        setState('PDF could not be opened','The browser did not open the PDF within the expected time. Return to the portfolio and try again.');
+       URL.revokeObjectURL(objectUrl);
      }
-   },8000);
+   },10000);
    pdf.addEventListener('load',function(){
      if(settled)return;
-     settled=true;clearTimeout(timeout);setPdfReady();showDownload(cacheBustedRaw,filename);
+     settled=true;clearTimeout(viewerTimeout);setPdfReady();showDownload(cacheBustedRaw,filename);
    },{once:true});
-   pdf.src=cacheBustedRaw+'#view=FitH';
+   pdf.src=objectUrl+'#view=FitH';
+   window.addEventListener('pagehide',function(){URL.revokeObjectURL(objectUrl);},{once:true});
  }
  loadPdf();
 })();
